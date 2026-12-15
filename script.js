@@ -153,6 +153,7 @@ document.getElementById('nextSlideBtn').addEventListener('click', () => {
   currentSlide = (currentSlide + 1) % slides.length;
   renderSlide();
 });
-
 renderTasks();
 switchView('home');
+
+//StudyPulse branch workflow check
