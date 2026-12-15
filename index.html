@@ -56,16 +56,16 @@
           </div>
 
           <div class="quick-actions">
-            <button type="button" id="openChecklistBtn" class="primary-btn" onclick="switchChapelView('tasks')">Open Task Checklist</button>
+            <button type="button" id="openChecklistBtn" class="primary-btn">Open Task Checklist</button>
           </div>
         </div>
       </section>
 
-      <section id="chapel-section-view" style="display:none;max-width:980px;margin:20px auto 40px;padding:20px;background:#120d12;border:2px solid #ec4899;border-radius:14px;color:#ffffff;box-shadow:0 12px 32px rgba(236,72,153,0.22);position:relative;z-index:20;">
+      <section id="chapel-section-view" style="display:none;max-width:980px;margin:20px auto 40px;padding:20px;background:#120d12;border:2px solid #ec4899;border-radius:14px;color:#ffffff;box-shadow:0 12px 32px rgba(236,72,153,0.22);position:relative;z-index:50;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #3b1d2e;padding-bottom:12px;">
           <div>
             <div id="chapel-pointer-tag" style="display:inline-block;background:#ec4899;color:#111111;font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:6px;">
-              ➤ POINTED ITEM: CHAPEL YOUTH PRAYER &amp; PRAISE PRACTICE
+              ➤ POINTED ITEM: CHAPEL YOUTH MASS / PRAYER &amp; PRAISE PRACTICE
             </div>
             <h2 id="chapel-section-title" style="margin:2px 0 0;font-size:20px;color:#ffffff;">
               Chapel Youth Checklist
@@ -80,6 +80,237 @@
     </main>
   </div>
 
+  <script>
+    (function () {
+      var tasks = [
+        {
+          id: "t1",
+          kind: "task",
+          badge: "Chapel Task #1",
+          pointLabel: "POINTED TASK #1 • CHAPEL PRAYER & PRAISE PRACTICE",
+          title: "Chapel Youth Mass / Prayer & Praise Practice",
+          detail: "Saturday 3:00 PM at the Chapel — finalize songs, sound & mic check, altar/chapel prep, and youth attendance.",
+          done: false
+        },
+        {
+          id: "t2",
+          kind: "task",
+          badge: "Chapel Task #2",
+          pointLabel: "POINTED TASK #2 • YOUTH FELLOWSHIP & SNACKS",
+          title: "Chapel Youth Fellowship & Parish Snack Drive",
+          detail: "Assign youth servers and hospitality volunteers, prepare chapel seating, and organize fellowship snacks.",
+          done: true
+        },
+        {
+          id: "t3",
+          kind: "task",
+          badge: "Chapel Task #3",
+          pointLabel: "POINTED TASK #3 • CHURCH ANNOUNCEMENTS",
+          title: "Post Weekly Chapel Schedule & Youth Reminders",
+          detail: "Share chapel schedules, practice reminders, and youth ministry assignments with members.",
+          done: false
+        }
+      ];
+
+      var docs = [
+        {
+          id: "d1",
+          kind: "doc",
+          badge: "Church Doc #1",
+          pointLabel: "POINTED DOC #1 • CHAPEL YOUTH MISSION & SCHEDULE",
+          title: "Chapel Youth Organization — Faith, Service & Gathering Schedule",
+          detail: "Grounding young people in faith, prayer, and service to the church and local community through weekly gatherings and fellowship."
+        },
+        {
+          id: "d2",
+          kind: "doc",
+          badge: "Church Doc #2",
+          pointLabel: "POINTED DOC #2 • CHAPEL & EVENT CONDUCT GUIDE",
+          title: "Chapel Reverence & Youth Activity Participation Guide",
+          detail: "Maintain reverence inside the chapel, arrive early for liturgical or event duties, wear modest/proper attire, and help tidy up after."
+        },
+        {
+          id: "d3",
+          kind: "doc",
+          badge: "Church Doc #3",
+          pointLabel: "POINTED DOC #3 • YOUTH MINISTRY COMMITTEES",
+          title: "Liturgy & Music, Hospitality & Outreach Committees",
+          detail: "Youth teams serving the church through praise/liturgy support, welcoming and snacks, and community outreach initiatives."
+        }
+      ];
+
+      var state = {
+        view: "home",
+        pointedId: "t1"
+      };
+
+      function getItems() {
+        if (state.view === "tasks") return tasks;
+        if (state.view === "notes") return docs;
+        if (state.view === "all") return tasks.concat(docs);
+        return [];
+      }
+
+      function render() {
+        var homeEl = document.getElementById("section-home");
+        var boxEl = document.getElementById("chapel-section-view");
+        var titleEl = document.getElementById("chapel-section-title");
+        var tagEl = document.getElementById("chapel-pointer-tag");
+        var listEl = document.getElementById("chapel-section-content");
+
+        var tabs = document.querySelectorAll(".nav-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          var v = tabs[i].getAttribute("data-view");
+          var active = v === state.view;
+          tabs[i].classList.toggle("active", active);
+          tabs[i].style.borderBottom = active ? "2px solid #ec4899" : "none";
+        }
+
+        if (!homeEl || !boxEl || !listEl) return;
+
+        if (state.view === "home") {
+          homeEl.style.display = "block";
+          boxEl.style.display = "none";
+          return;
+        }
+
+        homeEl.style.display = "none";
+        boxEl.style.display = "block";
+
+        var items = getItems();
+        var found = false;
+        for (var j = 0; j < items.length; j++) {
+          if (items[j].id === state.pointedId) {
+            found = true;
+            break;
+          }
+        }
+        if (!found && items.length > 0) {
+          state.pointedId = items[0].id;
+        }
+
+        var pointed = items[0];
+        for (var k = 0; k < items.length; k++) {
+          if (items[k].id === state.pointedId) {
+            pointed = items[k];
+            break;
+          }
+        }
+
+        if (titleEl) {
+          if (state.view === "tasks") titleEl.textContent = "Tasks — Chapel Youth Checklist";
+          else if (state.view === "notes") titleEl.textContent = "Documentation — Chapel Youth Info & Guidelines";
+          else titleEl.textContent = "All — Chapel Youth Checklist & Documentation";
+        }
+
+        if (tagEl && pointed) {
+          tagEl.textContent = "➤ POINTED ITEM: " + pointed.title.toUpperCase();
+        }
+
+        var html = "";
+        for (var m = 0; m < items.length; m++) {
+          var item = items[m];
+          var isTask = item.kind === "task";
+          var isPointed = item.id === state.pointedId;
+
+          html +=
+            '<div class="chapel-card" data-id="' + item.id + '" style="' +
+            "background:" + (isPointed ? "#2b1323" : "#1b1319") + ";" +
+            "border:" + (isPointed ? "2px solid #f472b6" : "1px solid #4a253a") + ";" +
+            "border-left:6px solid " + (isPointed ? "#fbcfe8" : "#ec4899") + ";" +
+            "border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer;" +
+            '">' +
+            '<div style="display:flex;align-items:flex-start;gap:10px;">' +
+            (isTask
+              ? '<input type="checkbox" class="chapel-chk" data-id="' + item.id + '" ' + (item.done ? "checked" : "") + ' style="margin-top:4px;width:17px;height:17px;accent-color:#ec4899;cursor:pointer;" />'
+              : '<span style="background:#ec4899;color:#111111;font-weight:800;font-size:11px;padding:2px 7px;border-radius:5px;margin-top:2px;">DOC</span>') +
+            '<div style="flex:1;">' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+            '<span style="font-size:11px;font-weight:700;text-transform:uppercase;color:#f9a8d4;">' + item.badge + "</span>" +
+            (isPointed
+              ? '<span style="background:#f472b6;color:#111111;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">➤ ' + item.pointLabel + "</span>"
+              : '<span style="color:#a1a1aa;font-size:11px;">(Click to point)</span>') +
+            "</div>" +
+            '<div style="font-size:15px;font-weight:700;color:#ffffff;margin-top:4px;' + (isTask && item.done ? "text-decoration:line-through;opacity:0.65;" : "") + '">' + item.title + "</div>" +
+            '<div style="font-size:13px;color:#e4e4e7;margin-top:4px;line-height:1.45;">' + item.detail + "</div>" +
+            "</div></div></div>";
+        }
+
+        listEl.innerHTML = html;
+
+        var cards = listEl.querySelectorAll(".chapel-card");
+        for (var c = 0; c < cards.length; c++) {
+          cards[c].onclick = function (e) {
+            if (e.target && e.target.classList && e.target.classList.contains("chapel-chk")) return;
+            state.pointedId = this.getAttribute("data-id");
+            render();
+          };
+        }
+
+        var chks = listEl.querySelectorAll(".chapel-chk");
+        for (var h = 0; h < chks.length; h++) {
+          chks[h].onclick = function (e) {
+            e.stopPropagation();
+          };
+          chks[h].onchange = function () {
+            var id = this.getAttribute("data-id");
+            state.pointedId = id;
+            for (var x = 0; x < tasks.length; x++) {
+              if (tasks[x].id === id) {
+                tasks[x].done = this.checked;
+                break;
+              }
+            }
+            render();
+          };
+        }
+      }
+
+      function setView(v) {
+        state.view = v;
+        if (v === "tasks" || v === "all") state.pointedId = "t1";
+        else if (v === "notes") state.pointedId = "d1";
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      window.switchChapelView = setView;
+
+      document.addEventListener("click", function (e) {
+        var el = e.target;
+        while (el && el !== document) {
+          if (el.tagName === "BUTTON" || el.tagName === "A") {
+            var dv = (el.getAttribute("data-view") || "").toLowerCase();
+            var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+
+            if (el.id === "backToOverviewBtn" || dv === "home" || txt === "overview") {
+              e.preventDefault();
+              setView("home");
+              return;
+            }
+            if (dv === "tasks" || txt === "tasks" || txt === "task" || txt.indexOf("open task checklist") !== -1) {
+              e.preventDefault();
+              setView("tasks");
+              return;
+            }
+            if (dv === "notes" || txt === "documentation" || txt === "docs") {
+              e.preventDefault();
+              setView("notes");
+              return;
+            }
+            if (dv === "all" || txt === "all") {
+              e.preventDefault();
+              setView("all");
+              return;
+            }
+          }
+          el = el.parentElement;
+        }
+      }, true);
+
+      render();
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
