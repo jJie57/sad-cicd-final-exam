@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyPulse — BSIT-3A Study & Workflow Hub</title>
+  <title>Chapel Youth Organization – Events &amp; Info</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,49 +13,57 @@
     <header class="navbar">
       <div class="nav-brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-title">StudyPulse</span>
+        <span class="brand-title">Chapel Youth Organization</span>
       </div>
 
       <nav class="nav-tabs" aria-label="Page sections">
-        <button class="nav-tab active" data-view="home">Overview</button>
-        <button class="nav-tab" data-view="tasks">Tasks</button>
-        <button class="nav-tab" data-view="notes">Documentation</button>
-        <button class="nav-tab" data-view="all">All</button>
+        <button type="button" class="nav-tab active" data-view="home">Overview</button>
+        <button type="button" class="nav-tab" data-view="tasks">Tasks</button>
+        <button type="button" class="nav-tab" data-view="notes">Documentation</button>
+        <button type="button" class="nav-tab" data-view="all">All</button>
       </nav>
 
-      <button id="openSlideshowBtn" class="slideshow-btn">Workflow Guide</button>
+      <button type="button" id="openSlideshowBtn" class="slideshow-btn">Workflow Guides</button>
     </header>
 
     <main class="container">
       <section id="section-home" class="page-section">
         <div class="hero-card glow-box">
-          <span class="pill-tag">BSIT-3A • Static Web &amp; CI/CD Workspace</span>
-          <h1>StudyPulse — Task &amp; Workflow Tracker</h1>
+          <span class="pill-tag">Chapel Youth Organization • Events &amp; Information</span>
+          <h1>Chapel Youth Organization</h1>
           <p class="hero-subtitle">
-            A clean workspace for organizing coursework checklists, technical reminders, and release steps.
+            Uniting young people in faith, service, and fellowship through weekly meetings, event preparation, and community activities.
           </p>
 
           <div class="info-grid">
             <div class="info-box glow-box">
-              <span class="info-label">01 • Architecture</span>
-              <strong>Frontend Structure</strong>
-              <p class="box-detail">Built with semantic HTML5, responsive CSS3, and modular vanilla JavaScript.</p>
+              <span class="info-label">01 • Weekly Gathering</span>
+              <strong>Chapel Youth Assembly &amp; Praise Practice</strong>
+              <p class="box-detail">Saturday 3:00 PM at the Chapel Hall — song lineup, sound check, and youth attendance checklist.</p>
             </div>
 
             <div class="info-box glow-box">
-              <span class="info-label">02 • Version Control</span>
-              <strong>Three-Branch Workflow</strong>
-              <p class="box-detail">Isolates feature updates on a dev branch, validates on develop, and ships from main.</p>
+              <span class="info-label">02 • Community Service</span>
+              <strong>Barangay Youth Fellowship &amp; Outreach</strong>
+              <p class="box-detail">Coordinating volunteers, venue setup, snacks, and program flow for local youth gatherings.</p>
             </div>
 
             <div class="info-box glow-box">
-              <span class="info-label">03 • Automation</span>
-              <strong>CI Checks &amp; CD Release</strong>
-              <p class="box-detail">Runs automated checks on PRs to develop and deploys approved updates from main.</p>
+              <span class="info-label">03 • Announcements &amp; Roles</span>
+              <strong>Schedule Updates &amp; Ministry Teams</strong>
+              <p class="box-detail">Sharing meeting schedules, guidelines, and committee roles for youth members.</p>
             </div>
           </div>
 
           <div class="quick-actions">
-            <button class="primary-btn" onclick="switchView('tasks')">Open Task Checklist</button>
-            <button class="secondary-btn" onclick="switchView('notes')">View Documentation</button>
-            <button class="secondary
+            <button type="button" id="openChecklistBtn" class="primary-btn" onclick="activateChapelSection('tasks')">Open Task Checklist</button>
+            <button type="button" id="viewDocsBtn" class="secondary-btn" onclick="activateChapelSection('documentation')">View Documentation</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
