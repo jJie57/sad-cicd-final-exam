@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapel Youth Organization – Events &amp; Info</title>
+  <title>Chapel Youth Organization – Church Youth &amp; Events</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -23,43 +23,59 @@
         <button type="button" class="nav-tab" data-view="all">All</button>
       </nav>
 
-      <button type="button" id="openSlideshowBtn" class="slideshow-btn">Workflow Guides</button>
+      <button type="button" id="openSlideshowBtn" class="slideshow-btn">Church Guides</button>
     </header>
 
     <main class="container">
       <section id="section-home" class="page-section">
         <div class="hero-card glow-box">
-          <span class="pill-tag">Chapel Youth Organization • Events &amp; Information</span>
+          <span class="pill-tag">Chapel Youth Organization • Parish &amp; Chapel Youth Ministry</span>
           <h1>Chapel Youth Organization</h1>
           <p class="hero-subtitle">
-            Uniting young people in faith, service, and fellowship through weekly meetings, event preparation, and community activities.
+            Serving our church and community through youth prayer gatherings, praise and worship preparation, chapel fellowship, and parish outreach activities.
           </p>
 
           <div class="info-grid">
             <div class="info-box glow-box">
-              <span class="info-label">01 • Weekly Gathering</span>
-              <strong>Chapel Youth Assembly &amp; Praise Practice</strong>
-              <p class="box-detail">Saturday 3:00 PM at the Chapel Hall — song lineup, sound check, and youth attendance checklist.</p>
+              <span class="info-label">01 • Chapel Gathering</span>
+              <strong>Chapel Youth Mass / Prayer &amp; Praise Practice</strong>
+              <p class="box-detail">Saturday 3:00 PM at the Chapel — song lineup, choir/worship setup, youth attendance, and reading assignments.</p>
             </div>
 
             <div class="info-box glow-box">
-              <span class="info-label">02 • Community Service</span>
-              <strong>Barangay Youth Fellowship &amp; Outreach</strong>
-              <p class="box-detail">Coordinating volunteers, venue setup, snacks, and program flow for local youth gatherings.</p>
+              <span class="info-label">02 • Church &amp; Community Service</span>
+              <strong>Chapel Youth Fellowship &amp; Parish Outreach</strong>
+              <p class="box-detail">Organizing youth volunteers, chapel seating, fellowship snacks, and charity/outreach drives for church families.</p>
             </div>
 
             <div class="info-box glow-box">
-              <span class="info-label">03 • Announcements &amp; Roles</span>
-              <strong>Schedule Updates &amp; Ministry Teams</strong>
-              <p class="box-detail">Sharing meeting schedules, guidelines, and committee roles for youth members.</p>
+              <span class="info-label">03 • Ministry &amp; Announcements</span>
+              <strong>Church Schedule Updates &amp; Youth Ministries</strong>
+              <p class="box-detail">Sharing chapel schedules, liturgical guidelines, and youth committee roles for liturgy, hospitality, and outreach.</p>
             </div>
           </div>
 
           <div class="quick-actions">
-            <button type="button" id="openChecklistBtn" class="primary-btn" onclick="activateChapelSection('tasks')">Open Task Checklist</button>
-            <button type="button" id="viewDocsBtn" class="secondary-btn" onclick="activateChapelSection('documentation')">View Documentation</button>
+            <button type="button" id="openChecklistBtn" class="primary-btn" onclick="switchChapelView('tasks')">Open Task Checklist</button>
           </div>
         </div>
+      </section>
+
+      <section id="chapel-section-view" style="display:none;max-width:980px;margin:20px auto 40px;padding:20px;background:#120d12;border:2px solid #ec4899;border-radius:14px;color:#ffffff;box-shadow:0 12px 32px rgba(236,72,153,0.22);position:relative;z-index:20;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid #3b1d2e;padding-bottom:12px;">
+          <div>
+            <div id="chapel-pointer-tag" style="display:inline-block;background:#ec4899;color:#111111;font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:6px;">
+              ➤ POINTED ITEM: CHAPEL YOUTH PRAYER &amp; PRAISE PRACTICE
+            </div>
+            <h2 id="chapel-section-title" style="margin:2px 0 0;font-size:20px;color:#ffffff;">
+              Chapel Youth Checklist
+            </h2>
+          </div>
+          <button type="button" id="backToOverviewBtn" style="background:#271722;color:#f9a8d4;border:1px solid #ec4899;padding:7px 13px;border-radius:8px;font-weight:700;cursor:pointer;">
+            ← Back to Overview
+          </button>
+        </div>
+        <div id="chapel-section-content"></div>
       </section>
     </main>
   </div>
