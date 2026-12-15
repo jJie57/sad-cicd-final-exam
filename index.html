@@ -139,9 +139,37 @@
         }
       ];
 
+      var churchGuides = [
+        {
+          id: "g1",
+          tag: "GUIDE 01 • CHAPEL REVERENCE",
+          title: "Chapel Conduct & Prayer Reverence",
+          body: "Treat the chapel as a sacred space for prayer and worship. Keep voices low inside, put phones on silent during prayer or choir practice, and dress modestly and respectfully."
+        },
+        {
+          id: "g2",
+          tag: "GUIDE 02 • PRAISE & LITURGY PREP",
+          title: "Praise, Worship & Mass Preparation",
+          body: "Arrive at least 15–20 minutes early for Saturday/Sunday chapel preparations. Coordinate song lineups, readings, microphones, and seating with the youth lead beforehand."
+        },
+        {
+          id: "g3",
+          tag: "GUIDE 03 • YOUTH FELLOWSHIP",
+          title: "Welcoming Members & Fellowship Etiquette",
+          body: "Greet new and returning youth warmly so everyone feels included. Keep fellowship games, discussions, and group activities respectful, encouraging, and aligned with parish values."
+        },
+        {
+          id: "g4",
+          tag: "GUIDE 04 • SERVICE & CLEANUP",
+          title: "Outreach Service & After-Event Stewardship",
+          body: "In church and community outreach, serve with humility and patience. Before leaving, help stack chairs, pack away supplies, dispose of trash properly, and leave the chapel clean."
+        }
+      ];
+
       var state = {
         view: "home",
-        pointedId: "t1"
+        pointedId: "t1",
+        guideIndex: 0
       };
 
       function getItems() {
@@ -266,6 +294,77 @@
         }
       }
 
+      function renderChurchGuidesModal() {
+        var existing = document.getElementById("church-guides-modal");
+        if (existing) existing.remove();
+
+        var current = churchGuides[state.guideIndex] || churchGuides[0];
+        var modal = document.createElement("div");
+        modal.id = "church-guides-modal";
+        modal.style.cssText =
+          "position:fixed;inset:0;background:rgba(0,0,0,0.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;";
+
+        var pillsHtml = "";
+        for (var g = 0; g < churchGuides.length; g++) {
+          var isSel = g === state.guideIndex;
+          pillsHtml +=
+            '<button type="button" class="guide-pill-btn" data-gidx="' + g + '" style="' +
+            "background:" + (isSel ? "#ec4899" : "#271722") + ";" +
+            "color:" + (isSel ? "#111111" : "#f9a8d4") + ";" +
+            "border:1px solid #ec4899;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;" +
+            '">0' + (g + 1) + "</button>";
+        }
+
+        modal.innerHTML =
+          '<div style="max-width:560px;width:100%;background:#120d12;border:2px solid #ec4899;border-radius:14px;padding:20px;color:#ffffff;box-shadow:0 16px 40px rgba(0,0,0,0.65);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;border-bottom:1px solid #3b1d2e;padding-bottom:10px;">' +
+          '<div>' +
+          '<div style="display:inline-block;background:#f472b6;color:#111111;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:4px;">➤ ' + current.tag + "</div>" +
+          '<h3 style="margin:0;font-size:18px;color:#ffffff;">Church &amp; Chapel Youth Guides</h3>' +
+          "</div>" +
+          '<button type="button" id="closeChurchGuidesBtn" style="background:#ec4899;color:#111111;border:none;border-radius:8px;padding:6px 12px;font-weight:800;cursor:pointer;">Close</button>' +
+          "</div>" +
+          '<div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">' + pillsHtml + "</div>" +
+          '<div style="background:#24121f;border:2px solid #f472b6;border-left:6px solid #fbcfe8;border-radius:10px;padding:14px;margin-bottom:14px;">' +
+          '<div style="font-size:15px;font-weight:700;color:#ffffff;margin-bottom:6px;">' + current.title + "</div>" +
+          '<p style="margin:0;font-size:13px;line-height:1.55;color:#f4f4f5;">' + current.body + "</p>" +
+          "</div>" +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+          '<button type="button" id="prevGuideBtn" style="background:#271722;color:#f9a8d4;border:1px solid #ec4899;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;">← Previous</button>' +
+          '<span style="font-size:12px;color:#d4d4d8;">Guide ' + (state.guideIndex + 1) + " of " + churchGuides.length + "</span>" +
+          '<button type="button" id="nextGuideBtn" style="background:#ec4899;color:#111111;border:none;border-radius:8px;padding:7px 14px;font-weight:800;cursor:pointer;">Next →</button>' +
+          "</div>" +
+          "</div>";
+
+        document.body.appendChild(modal);
+
+        document.getElementById("closeChurchGuidesBtn").onclick = function () {
+          modal.remove();
+        };
+
+        modal.onclick = function (ev) {
+          if (ev.target === modal) modal.remove();
+        };
+
+        document.getElementById("prevGuideBtn").onclick = function () {
+          state.guideIndex = (state.guideIndex - 1 + churchGuides.length) % churchGuides.length;
+          renderChurchGuidesModal();
+        };
+
+        document.getElementById("nextGuideBtn").onclick = function () {
+          state.guideIndex = (state.guideIndex + 1) % churchGuides.length;
+          renderChurchGuidesModal();
+        };
+
+        var pills = modal.querySelectorAll(".guide-pill-btn");
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].onclick = function () {
+            state.guideIndex = Number(this.getAttribute("data-gidx")) || 0;
+            renderChurchGuidesModal();
+          };
+        }
+      }
+
       function setView(v) {
         state.view = v;
         if (v === "tasks" || v === "all") state.pointedId = "t1";
@@ -280,6 +379,13 @@
         var el = e.target;
         while (el && el !== document) {
           if (el.tagName === "BUTTON" || el.tagName === "A") {
+            if (el.id === "openSlideshowBtn") {
+              e.preventDefault();
+              e.stopPropagation();
+              renderChurchGuidesModal();
+              return;
+            }
+
             var dv = (el.getAttribute("data-view") || "").toLowerCase();
             var txt = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
 
